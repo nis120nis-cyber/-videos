@@ -16,7 +16,12 @@ LINES = [  # (זמן התחלה בשניות, טקסט)
 ]
 SLOT_END = [5.3, 8.8, 12.5, 16.8, 22.8]
 async def tts(i, text):
-    await edge_tts.Communicate(text, "he-IL-HilaNeural", rate="+6%").save(f"vo{i}.mp3")
+    for k in range(4):  # השירות מחזיר לפעמים NoAudioReceived זמני
+        try:
+            await edge_tts.Communicate(text, "he-IL-HilaNeural", rate="+6%").save(f"vo{i}.mp3"); return
+        except Exception as e:
+            print("tts retry", i, k, e); await asyncio.sleep(3*(k+1))
+    raise RuntimeError(f"tts failed line {i}")
 async def main():
     for i,(t,x) in enumerate(LINES): await tts(i, x)
 asyncio.run(main())
