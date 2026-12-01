@@ -21,6 +21,8 @@ const T_=DARK?{INK:"#EFE9DD",MUTE:"#A39D92",ACC:"#E2774F",PAPER:"#11151B",PAPER2
 const {INK,MUTE,ACC,PAPER,PAPER2,OCEAN,LAND,BORDER,GRAT}=T_;
 const CONT={AF:"אפריקה",AS:"אסיה",EU:"אירופה",NA:"צפון ומרכז אמריקה",SA:"דרום אמריקה",OC:"אוקיאניה"};
 const ctx=document.getElementById("c").getContext("2d");
+(function(t){ try{ const g=t.objects.countries.geometries, i=g.findIndex(x=>String(x.id)==="376"), j=g.findIndex(x=>String(x.id)==="275");
+  if(i>=0&&j>=0){ const m=topojson.mergeArcs(t,[g[i],g[j]]); m.id=g[i].id; m.properties=g[i].properties; g[i]=m; g.splice(j,1); } }catch(e){} })(WORLD); // השטח מצורף לישראל
 const feats=topojson.feature(WORLD,WORLD.objects.countries).features.filter(f=>f.id!=="010");
 const land={type:"FeatureCollection",features:feats};
 const borders=topojson.mesh(WORLD,WORLD.objects.countries,(a,b)=>a!==b);
