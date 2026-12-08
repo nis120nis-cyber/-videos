@@ -1,0 +1,8 @@
+{
+  "note": "Football TikTok publish queue (FIFO). First item = next to publish. Managed by the scheduled tasks. 'seen' = Metricool post ids already handled.",
+  "queue": [
+    {"orig": "2026-12-08 15:00", "club": "Manchester United", "video": "https://raw.githubusercontent.com/nis120nis-cyber/-videos/main/football/2026-12-08-manutd.mp4", "title": "The history of Manchester United", "text": "From railway workers' team to European kings: the story of Manchester United. Can you beat the quiz? Comment A, B or C! Which club should we cover next? Tell us in the comments! #football #soccer #quiz #manchesterunited #footballhistory"},
+    {"orig": "2026-12-08 19:00", "club": "Penarol", "video": "https://raw.githubusercontent.com/nis120nis-cyber/-videos/main/football/2026-12-08-penarol.mp4", "title": "The history of Peñarol", "text": "The Uruguayan giant that beat Real Madrid home and away! Can you beat the quiz? Comment A, B or C! Which club should we cover next? Tell us in the comments! #football #soccer #quiz #penarol #footballhistory"}
+  ],
+  "seen": [459186994, 459496927]
+}
